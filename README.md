@@ -35,11 +35,11 @@ Confirmed program information now included on the site:
 Student-performed service information now included on the site:
 
 - Monday-Thursday service hours: 10:00 AM-12:00 PM, 1:00 PM-3:00 PM, and 7:00 PM-9:00 PM
-- Manicures: $15
+- Manicures: $20
 - Pedicures: $25
 - Artificial nails: $35
 - Gel polish: included with service
 - Nail repair or replacement: $5 each
-- Polish-only service: $10
+- Gel polish removal: $5-10
 
 The contact form submits to `info@carolinanailacademy.com` through FormSubmit. Preferred tour dates and times are requests only; the academy confirms availability directly.

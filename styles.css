@@ -230,7 +230,7 @@ h2 { font-size: clamp(3.2rem, 6.4vw, 6.8rem); line-height: .86; }
 .service-hours > * { min-width: 0; padding: 13px 10px; border-radius: 12px; background: #edf1f4; color: var(--ink); font-size: .73rem; text-align: center; }
 .service-hours strong { display: grid; place-items: center; background: var(--blue); color: var(--white); font-size: .67rem; letter-spacing: .05em; text-transform: uppercase; }
 .service-prices { margin: 0; border-top: 1px solid var(--line); }
-.service-prices > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 18px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+.service-prices > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 18px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
 .service-prices dt { font-weight: 780; }
 .service-prices dd { margin: 0; color: #2868b8; font-family: var(--display); font-size: 1.28rem; text-align: right; }
 .service-disclaimer { margin: 22px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }

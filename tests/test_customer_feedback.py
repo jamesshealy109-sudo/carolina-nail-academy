@@ -1,4 +1,5 @@
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import unittest
@@ -69,7 +70,8 @@ class CustomerFeedbackPageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.parser = PageParser()
-        cls.parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+        cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.parser.feed(cls.html)
 
     def test_state_board_prep_is_free_and_open_to_all_300_hour_students(self):
         text = normalized_text(self.parser.section_text.get("board-prep", []))
@@ -89,17 +91,38 @@ class CustomerFeedbackPageTests(unittest.TestCase):
             "10:00 AM-12:00 PM",
             "1:00 PM-3:00 PM",
             "7:00 PM-9:00 PM",
-            "Manicures $15",
+            "Manicures $20",
             "Pedicures $25",
             "Artificial Nails $35",
             "Gel Polish Included with service",
             "Nail Repair or Replacement $5 each",
-            "Polish Only $10",
+            "Gel Polish Removal $5-10",
             "Services are performed by students",
         ]
         for fragment in expected_fragments:
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, text)
+        self.assertNotIn("Polish Only", text)
+
+    def test_student_service_prices_in_structured_data(self):
+        script = re.search(
+            r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S
+        )
+        self.assertIsNotNone(script)
+        graph = json.loads(script.group(1))["@graph"]
+        catalog = next(
+            node["hasOfferCatalog"] for node in graph if "hasOfferCatalog" in node
+        )
+        offers = {
+            item["itemOffered"]["name"]: item for item in catalog["itemListElement"]
+        }
+        self.assertEqual(offers["Student manicure"]["price"], "20.00")
+        self.assertNotIn("Student polish-only service", offers)
+        removal = offers["Student gel polish removal"]
+        self.assertNotIn("price", removal)
+        prices = removal["priceSpecification"]
+        self.assertEqual(prices["priceCurrency"], "USD")
+        self.assertEqual((prices["minPrice"], prices["maxPrice"]), (5, 10))
 
     def test_inquiry_form_sends_optional_preferred_tour_date_and_time(self):
         form = self.parser.forms["interest-form"]

@@ -73,7 +73,7 @@
             "itemListElement": [
               {
                 "@type": "Offer",
-                "price": "15.00",
+                "price": "20.00",
                 "priceCurrency": "USD",
                 "itemOffered": {
                   "@type": "Service",
@@ -109,11 +109,15 @@
               },
               {
                 "@type": "Offer",
-                "price": "10.00",
-                "priceCurrency": "USD",
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "minPrice": 5,
+                  "maxPrice": 10,
+                  "priceCurrency": "USD"
+                },
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Student polish-only service"
+                  "name": "Student gel polish removal"
                 }
               }
             ]
@@ -123,7 +127,7 @@
     }
     </script>
     <link rel="icon" href="assets/cna-business-logo.jpg" type="image/jpeg" />
-    <link rel="stylesheet" href="styles.css?v=state-board-prep-20261124" />
+    <link rel="stylesheet" href="styles.css?v=service-prices-20261229" />
     <style>
       :root {
         --ink: #11161b;
@@ -973,12 +977,12 @@
                 <span>7:00 PM-9:00 PM</span>
               </div>
               <dl class="service-prices">
-                <div><dt>Manicures</dt><dd>$15</dd></div>
+                <div><dt>Manicures</dt><dd>$20</dd></div>
                 <div><dt>Pedicures</dt><dd>$25</dd></div>
                 <div><dt>Artificial Nails</dt><dd>$35</dd></div>
                 <div><dt>Gel Polish</dt><dd>Included with service</dd></div>
                 <div><dt>Nail Repair or Replacement</dt><dd>$5 each</dd></div>
-                <div><dt>Polish Only</dt><dd>$10</dd></div>
+                <div><dt>Gel Polish Removal</dt><dd>$5-10</dd></div>
               </dl>
               <figure class="service-photo"><img  src="assets/student-work/service-960.webp" srcset="assets/student-work/service-480.webp 480w, assets/student-work/service-960.webp 960w, assets/student-work/service-1440.webp 1440w" sizes="(max-width: 540px) calc(100vw - 44px), (max-width: 820px) 45vw, 380px" width="960" height="1280" alt="Nail service in progress beside a curing lamp at Carolina Nail Academy" loading="lazy" decoding="async" /><figcaption>Hands-on care, one detail at a time.</figcaption></figure>
               <p class="service-disclaimer">
